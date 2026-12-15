@@ -7,7 +7,7 @@
 export default function GlobalError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
     <html lang="de">
-      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#0c1b1c", color: "#f2efe9", fontFamily: "system-ui, sans-serif", textAlign: "center", padding: 24 }}>
+      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#0a0a0a", color: "#f2efe9", fontFamily: "system-ui, sans-serif", textAlign: "center", padding: 24 }}>
         <title>BARBER ROOMS</title>
         <main>
           <p style={{ fontSize: 72, margin: 0, color: "#e9c664", fontWeight: 700 }}>500</p>

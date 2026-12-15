@@ -213,6 +213,11 @@ html.lenis body {
     padding-block: 0.2em 0.06em;
     margin-block: -0.2em -0.06em;
   }
+  /* a line under another one whose capitals carry umlaut dots: a little more room above,
+     so the dots don't touch the line above (the tight 0.92 line-height has none) */
+  .line-mask.line-umlaut {
+    margin-top: -0.06em;
+  }
   .line-mask > .line {
     display: block;
     will-change: transform;

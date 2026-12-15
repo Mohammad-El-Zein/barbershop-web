@@ -20,7 +20,7 @@ export function Footer({ onLanding = true }: { onLanding?: boolean } = {}) {
   const hrefOf = (href: string) => (onLanding || !href.startsWith("#") ? href : `/${locale}${href === "#home" ? "" : href}`);
 
   return (
-    <footer data-after-scene className="relative z-10 border-t border-gold/25 bg-surface text-ink">
+    <footer data-after-scene className="scene-dark relative z-10 border-t border-gold/25 text-ink" style={{ background: footer.background }}>
       {/* gold hairline glow */}
       <div className="pointer-events-none absolute inset-x-0 -top-px mx-auto h-px max-w-3xl bg-gradient-to-r from-transparent via-gold to-transparent" />
 

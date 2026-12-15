@@ -192,14 +192,15 @@ export const siteConfig = {
   /**
    * Colour tokens for both themes (injected as CSS variables by the layout).
    * The pinned cinematic scene always uses `dark` (dark photography).
-   * Barber Rooms brand (barberrooms.de): dark petrol green and warm gold #e9c664.
-   * Contrast (checked): dark text 15.4:1, muted 6.5:1, goldText 10.7:1 on bg / 11.4:1 on surface;
+   * Barber Rooms brand (barberrooms.de): black pages, warm gold #e9c664, the petrol green
+   * #0c1b1c on the footer (footer.background).
+   * Contrast (checked): dark text 17.3:1, goldText 12.0:1 on bg / 11.2:1 on surface, 10.7:1 on the petrol footer;
    * light goldText 5.6:1 on bg / 5.1:1 on surface.
    */
   theme: {
     dark: {
-      bg: "#0c1b1c",
-      surface: "#081314",
+      bg: "#0a0a0a",
+      surface: "#141414",
       text: "#f2efe9",
       muted: "rgb(242 239 233 / 0.62)",
       gold: "#e9c664",
@@ -406,6 +407,8 @@ export const siteConfig = {
   },
 
   footer: {
+    /** Always the brand's petrol green, with the dark tokens (light text), in both themes. */
+    background: "#0c1b1c",
     columns: [
       {
         titleKey: "footer.explore",

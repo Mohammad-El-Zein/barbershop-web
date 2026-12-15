@@ -27,7 +27,7 @@ export function ChapterText({ chapter, index, animated }: { chapter: Chapter; in
       </p>
       <Heading className="display headline-fit" style={{ "--fit": longest } as React.CSSProperties}>
         {headline.map((line, i) => (
-          <span key={i} className="line-mask">
+          <span key={i} className={`line-mask ${i > 0 && /[ÄÖÜ]/i.test(line) ? "line-umlaut" : ""}`}>
             <span className={`line ${i === chapter.accentLine ? "text-gold-gradient" : ""}`}>{line}</span>
           </span>
         ))}
