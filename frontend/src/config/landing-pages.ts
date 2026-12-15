@@ -34,8 +34,8 @@ export type LandingPage = {
   copy: Record<"de" | "en", LandingCopy>;
 };
 
-const HAIRCUT = "7b3f1c2e-0000-4000-8000-000000000101"; // PLACEHOLDER: demo shop ids
-const BEARD = "7b3f1c2e-0000-4000-8000-000000000102";
+const HAIRCUT = "b2c0f7e1-0000-4000-8000-000000000101"; // Cut & Finish (backend db/barber-rooms)
+const BEARD = "b2c0f7e1-0000-4000-8000-000000000102"; // Shave & Finish
 
 export const landingPages: LandingPage[] = [
   {
@@ -50,7 +50,7 @@ export const landingPages: LandingPage[] = [
     services: [],
     copy: {
       de: {
-        eyebrow: "Barbershop Downtown",
+        eyebrow: "Barber Rooms · Dortmund City",
         headline: "Der perfekte Fade. Heute noch gebucht.",
         subline: "Präzisionsschnitt vom Barber deiner Wahl – freie Termine live sehen und in unter einer Minute buchen.",
         cta: "Freien Termin finden",
@@ -66,7 +66,7 @@ export const landingPages: LandingPage[] = [
         metaDescription: "Präziser Fade vom Barber deiner Wahl. Freie Termine live sehen und in unter einer Minute buchen.",
       },
       en: {
-        eyebrow: "Barbershop Downtown",
+        eyebrow: "Barber Rooms · Dortmund City",
         headline: "The perfect fade. Booked today.",
         subline: "A precision cut from the barber of your choice – see free slots live and book in under a minute.",
         cta: "Find a free slot",
@@ -89,15 +89,15 @@ export const landingPages: LandingPage[] = [
       src: "/scene/service-beard.webp",
       width: 1280,
       height: 800,
-      alt: { de: "Bart-Styling mit Rasiermesser", en: "Beard sculpting with a straight razor" },
+      alt: { de: "Bartrasur mit Rasiermesser", en: "Beard shave with a straight razor" },
     },
     preselect: [BEARD],
     services: [BEARD, HAIRCUT],
     copy: {
       de: {
-        eyebrow: "Bart-Styling",
+        eyebrow: "Shave & Finish",
         headline: "Konturen, die sitzen.",
-        subline: "Line-up, heißes Tuch und Rasiermesser-Finish – beim Bart-Experten deiner Wahl.",
+        subline: "Trimmen, Rasur mit heißem Tuch, Bartöl und Aftershave – beim Barber deiner Wahl.",
         cta: "Bart-Termin buchen",
         benefits: [
           { title: "Rasiermesser-Finish", text: "Saubere Linien mit klassischer Technik." },
@@ -107,13 +107,13 @@ export const landingPages: LandingPage[] = [
         servicesTitle: "Leistungen & Preise",
         reviewsTitle: "Das sagen unsere Kunden",
         finalTitle: "Zeit für einen frischen Bart?",
-        metaTitle: "Bart-Styling online buchen",
-        metaDescription: "Line-up, heißes Tuch und Rasiermesser-Finish. Bart-Termin in unter einer Minute online buchen.",
+        metaTitle: "Bartrasur in Dortmund online buchen",
+        metaDescription: "Shave & Finish bei Barber Rooms: trimmen, rasieren, heißes Tuch. Bart-Termin in unter einer Minute online buchen.",
       },
       en: {
-        eyebrow: "Beard sculpting",
+        eyebrow: "Shave & Finish",
         headline: "Lines that stay sharp.",
-        subline: "Line-up, hot towel and straight-razor finish – with the beard expert of your choice.",
+        subline: "Trim, hot-towel shave, beard oil and aftershave – with the barber of your choice.",
         cta: "Book a beard appointment",
         benefits: [
           { title: "Straight-razor finish", text: "Clean lines with classic technique." },
@@ -123,8 +123,8 @@ export const landingPages: LandingPage[] = [
         servicesTitle: "Services & prices",
         reviewsTitle: "What our customers say",
         finalTitle: "Time for a fresh beard?",
-        metaTitle: "Book beard sculpting online",
-        metaDescription: "Line-up, hot towel and straight-razor finish. Book a beard appointment online in under a minute.",
+        metaTitle: "Book a beard shave in Dortmund",
+        metaDescription: "Shave & Finish at Barber Rooms: trim, shave, hot towel. Book a beard appointment online in under a minute.",
       },
     },
   },

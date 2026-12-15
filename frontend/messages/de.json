@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "THE BARBER NEWS – Barbershop Downtown | Termin online buchen",
-    "description": "Premium-Barbershop für präzise Haarschnitte, Bart-Styling und Grooming. Wähl deinen Barber und buch deinen Termin online – in unter einer Minute.",
+    "title": "Barber Rooms – Barbier & Friseur Dortmund | Termin online buchen",
+    "description": "Barbier und Friseur in der Dortmunder City, Hohe Straße 43: Haarschnitt, Bartrasur mit heißem Tuch, Pakete und Kosmetik. Wähl deinen Barber und buch deinen Termin direkt online.",
     "ogLocale": "de_DE",
-    "ogEyebrow": "BARBERSHOP · DOWNTOWN",
-    "ogTagline": "Präzise Schnitte. Online in unter einer Minute gebucht.",
-    "ogFooter": "Haarschnitt · Bart-Styling · Grooming"
+    "ogEyebrow": "BARBIER · DORTMUND CITY",
+    "ogTagline": "Meisterhandwerk für Gentlemen. Termin direkt online buchen.",
+    "ogFooter": "Cut & Finish · Shave & Finish · Pakete"
   },
   "nav": {
     "label": "Hauptnavigation",
@@ -44,65 +44,65 @@
   "chapters": {
     "hero": {
       "label": "Start",
-      "eyebrow": "Barbershop · seit 2024",
-      "headline": ["Präzision.", "Stil.", "Haltung."],
-      "body": "Klassisches Handwerk trifft modernen Style. Saubere Fades, scharfe Konturen – und ein Stuhl, auf den sich das Warten lohnt."
+      "eyebrow": "Barbier · Dortmund City",
+      "headline": ["Handwerk", "für Gentlemen."],
+      "body": "Haarschnitt, Bart und Rasur mit heißem Tuch – mitten in der Dortmunder City, Hohe Straße 43."
     },
     "signature": {
-      "label": "Erlebnis",
-      "eyebrow": "Das Signature-Erlebnis",
-      "headline": ["Jedes Detail", "sitzt."],
-      "body": "Heiße Tücher, Rasiermesser und Premium-Produkte – ausgewählt von Barbern, die für das perfekte Finish brennen."
+      "label": "Rasur",
+      "eyebrow": "Die klassische Nassrasur",
+      "headline": ["Rasur wie", "früher."],
+      "body": "Dachshaarpinsel, Rasiermesser und heiße Tücher, dazu Bartöl und Aftershave. So fühlt sich Shave & Finish an."
     },
     "services": {
       "label": "Leistungen",
-      "eyebrow": "Leistungen",
-      "headline": ["Gemacht", "für dich."],
-      "body": "Vom schnellen Schnitt für jeden Tag bis zum kompletten Grooming-Ritual."
+      "eyebrow": "Leistungen & Preise",
+      "headline": ["Cut. Shave.", "Finish."],
+      "body": "Vom Cut & Finish bis zum Paket „El Chapo“ – jede Leistung mit Preis, direkt online buchbar."
     },
     "craft": {
-      "label": "Handwerk",
+      "label": "Über uns",
       "eyebrow": "Über uns",
-      "headline": ["Echtes", "Handwerk."],
-      "body": "Geübte Hände, ehrliche Beratung und Techniken, die seit Generationen von Barber zu Barber weitergegeben werden."
+      "headline": ["Mehr als ein", "Barbershop."],
+      "body": "Ein erfahrenes Team um Inhaber Ahmed, familiäre Atmosphäre und echtes Barbierhandwerk – für Männer und Jungs."
     },
     "premium": {
-      "label": "Premium",
-      "eyebrow": "Premium Grooming",
-      "headline": ["Mehr als", "ein Schnitt."],
-      "body": "Beratung, Waschen, Schneiden, Bart, heißes Tuch und Styling. Lehn dich zurück – um den Rest kümmern wir uns."
+      "label": "Bar",
+      "eyebrow": "Gentlemen's Bar",
+      "headline": ["Lehn dich", "zurück."],
+      "body": "Cappuccino oder kühle Drinks an der Bar, dazu Gesichtsbehandlung, Peel Off Mask und Gesichtsmassage. Zeit für dich."
     },
     "cta": {
       "label": "Buchen",
-      "eyebrow": "Dein Platz wartet",
-      "headline": ["Dein nächster Look", "beginnt hier."],
-      "body": "Leistung wählen, Barber aussuchen, Wunschzeit sichern – in unter einer Minute gebucht."
+      "eyebrow": "Dein Stuhl wartet",
+      "headline": ["Termin buchen –", "direkt hier."],
+      "body": "Leistung wählen, Barber aussuchen, Wunschzeit sichern. In unter einer Minute, ohne App."
     }
   },
   "services": {
     "haircut": {
-      "title": "Haarschnitt",
-      "text": "Beratung, Präzisionsschnitt und Finish. Fades, Scherenschnitte, Klassiker.",
-      "price": "ab 35 €"
+      "title": "Cut & Finish",
+      "text": "Der klassische Haarschnitt: waschen, schneiden, föhnen, stylen.",
+      "price": "34 €"
     },
     "beard": {
-      "title": "Bart-Styling",
-      "text": "Konturen, Line-up und heißes Tuch – mit Rasiermesser-Finish.",
-      "price": "ab 25 €"
+      "title": "Shave & Finish",
+      "text": "Die klassische Bartrasur: trimmen, rasieren, heißes Tuch, Bartöl, Aftershave.",
+      "price": "29 €"
     },
     "styling": {
-      "title": "Premium-Paket",
-      "text": "Schnitt, Bart, Waschen und Styling. Das komplette Grooming-Ritual.",
-      "price": "ab 60 €"
+      "title": "Joe Pesci",
+      "text": "Das Most-Wanted-Paket: Cut & Finish und Shave & Finish.",
+      "price": "51 €"
     }
   },
   "footer": {
-    "description": "Premium-Barbershop für präzise Haarschnitte, Bart-Styling und Grooming. Termine ganz einfach online buchen.",
+    "description": "Barbier und Friseur in der Dortmunder City. Haarschnitt, Bart, Rasur und Kosmetik – Termin direkt online buchen.",
     "social": "Social Media",
     "explore": "Entdecken",
     "services": "Leistungen",
-    "visit": "Besuch uns · Downtown",
-    "hours": ["Mo–Fr 09:00–20:00", "Sa 09:00–18:00", "So geschlossen"],
+    "visit": "Besuch uns · Dortmund City",
+    "hours": ["Mo–Fr 09:00–19:00", "Sa 09:00–18:00", "So geschlossen"],
     "newsletter": {
       "title": "Bleib scharf",
       "text": "Angebote und neue Barber – höchstens einmal im Monat.",

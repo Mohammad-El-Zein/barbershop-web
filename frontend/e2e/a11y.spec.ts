@@ -165,31 +165,24 @@ test("keyboard only: staff login and tab navigation", async ({ page }, info) => 
   await expect(sections.getByRole("link", { name: lang === "de" ? "Buchungen" : "Bookings" })).toHaveAttribute("aria-current", "page");
 });
 
-test("landing: phones get the light scroll animation (sticky, native scrolling, never stuck), desktops the full one", async ({ page }, info) => {
+test("landing: phones get the static scene with the looping hero video, desktops the scroll animation", async ({ page }, info) => {
   const { lang } = variant(info);
   const phone = info.project.name.startsWith("mobile");
   await page.goto(`/${lang}`);
   await page.locator("[data-preloader]").waitFor({ state: "detached", timeout: 60_000 });
-  await expect(page.locator("canvas[data-turntable]")).toBeAttached(); // the animated scene, not the static one
   if (phone) {
-    // no ScrollTrigger pin and no Lenis: the scene is sticky in a short track, the browser scrolls
+    // no animated scene: stacked sections, native scrolling, the hero video plays (muted, inline)
+    await expect(page.locator("canvas[data-turntable]")).toHaveCount(0);
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
-    expect(await page.locator("#scene").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
-    expect(await page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(false);
-    const screens = await page.evaluate(() => document.querySelector(".scene-track")!.getBoundingClientRect().height / innerHeight);
-    expect(screens).toBeCloseTo(5, 1); // one screen + MOBILE_PIN_SCREENS (4; desktop: 1 + 6)
-
-    // the scene plays while scrolling: the services cards come in mid-way
-    const card = page.locator("[data-card]").first();
-    await expect(card).toBeHidden();
-    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href$="#services"]')?.click());
-    await expect(card).toBeVisible();
-
-    // and it ends: plain scrolling reaches the footer, the scene has scrolled away
+    const video = page.locator("#scene video");
+    await expect(video).toBeVisible();
+    expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop && v.playsInline)).toBe(true);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0);
+    await expect(page.locator("section#services [data-card], section#services article").first()).toBeAttached();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator("footer")).toBeInViewport();
-    expect(await page.locator("#scene").evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
   } else {
+    await expect(page.locator("canvas[data-turntable]")).toBeAttached(); // the animated scene, not the static one
     await expect(page.locator(".pin-spacer")).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(true);
   }
@@ -203,6 +196,7 @@ test("landing: phones get the light scroll animation (sticky, native scrolling, 
 
 test("landing: with the fallbacks switched on, a scene that keeps stuttering falls back to the static one, without a reload, at the same chapter", async ({ page }, info) => {
   const { lang } = variant(info);
+  test.skip(info.project.name.startsWith("mobile"), "phones always get the static scene");
   // the automatic fallbacks are off by default (site.config SCENE_AUTO_FALLBACK); on for this visit
   await page.goto(`/${lang}?fallback=on`);
   await page.locator("[data-preloader]").waitFor({ state: "detached", timeout: 60_000 });

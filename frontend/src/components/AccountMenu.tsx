@@ -16,8 +16,8 @@ const PERSON = (
 
 /**
  * Person icon in the nav. Anonymous: a link to the login. Logged in: the initials open a small
- * menu with name, email and role, "My account" and "Log out" — never a jump into the staff
- * area (that one is only reached at /admin directly).
+ * menu with name, email and role, "My account", for admins "Admin area" (/admin) and "Log out".
+ * Barbers get no staff-area entry here (they reach it at /admin directly).
  *
  * "My account": customers → /account (bookings, loyalty); barbers and admins → /account/profile
  * (the customer page is for customer accounts).
@@ -156,6 +156,13 @@ export function AccountMenu() {
                 {t("myAccount")}
               </Link>
             </li>
+            {user.role === "ADMIN" && (
+              <li role="none">
+                <Link href="/admin" role="menuitem" tabIndex={-1} onClick={() => close(false)} className={itemClass}>
+                  {t("adminArea")}
+                </Link>
+              </li>
+            )}
             <li role="none">
               <button
                 type="button"

@@ -121,7 +121,7 @@ app:
     email-verify-ttl: PT24H
     password-reset-ttl: PT1H
     barber-invite-ttl: PT72H
-    min-password-length: 10
+    min-password-length: 1
     consent-version: privacy-2026-10
   tokens:
     secret: ${APP_TOKEN_SECRET:}       # empty → derived from APP_JWT_SECRET

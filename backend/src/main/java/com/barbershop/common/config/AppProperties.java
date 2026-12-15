@@ -47,7 +47,7 @@ public record AppProperties(
             @NotNull Duration emailVerifyTtl,
             @NotNull Duration passwordResetTtl,
             @NotNull Duration barberInviteTtl,
-            @Min(8) int minPasswordLength,
+            @Min(1) int minPasswordLength,
             @NotBlank String consentVersion) {}
 
     /** Key for hashing email-link tokens; empty → derived from the JWT secret. */

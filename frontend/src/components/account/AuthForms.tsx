@@ -202,7 +202,7 @@ export function RegisterForm() {
         if (f.name.trim().length < 2) errs.name = t("errors.name");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) errs.email = t("errors.email");
         if (!/^\+?[0-9 ()/-]{6,30}$/.test(f.phone)) errs.phone = t("errors.phone");
-        if (f.password.length < 10) errs.password = t("errors.password");
+        if (f.password.length < 1) errs.password = t("errors.password");
         if (!f.consent) errs.consent = t("errors.consent");
         setErrors(errs);
         if (Object.keys(errs).length) return;

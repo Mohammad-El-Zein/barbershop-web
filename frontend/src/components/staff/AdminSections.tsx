@@ -493,7 +493,6 @@ function BarberLoginPanel({ staffId }: { staffId: string }) {
               label={t("initialPassword")}
               type="password"
               autoComplete="new-password"
-              minLength={10}
               value={ownPassword}
               onChange={(e) => setOwnPassword(e.target.value)}
               hint={t("initialPasswordHint")}

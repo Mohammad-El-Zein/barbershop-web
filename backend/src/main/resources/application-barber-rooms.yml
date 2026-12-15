@@ -1,0 +1,13 @@
+# Profile `barber-rooms`: sales demo for Barber Rooms, Hohe Straße 43, Dortmund
+# (db/barber-rooms/R__barber_rooms.sql: services, barbers, opening hours, profile).
+# Use it INSTEAD of `demo` and on its own database: a database that already ran the
+# demo seed fails Flyway's validation here. The frontend needs NEXT_PUBLIC_TENANT=barber-rooms.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/barber-rooms
+
+app:
+  admin:
+    tenant: ${APP_ADMIN_TENANT:barber-rooms}
+  mail:
+    from: ${APP_MAIL_FROM:Barber Rooms <no-reply@example.com>}

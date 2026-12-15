@@ -42,7 +42,7 @@ export function ResetView() {
             e.preventDefault();
             setFieldError(undefined);
             setError(null);
-            if (pw.length < 10) return setFieldError(t("tooShort"));
+            if (pw.length < 1) return setFieldError(t("tooShort"));
             if (pw !== pw2) return setFieldError(t("mismatch"));
             setBusy(true);
             try {
