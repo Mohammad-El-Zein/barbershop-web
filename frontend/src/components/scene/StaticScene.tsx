@@ -3,7 +3,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { siteConfig, type Chapter } from "@/config/site.config";
-import { takeResumeChapter } from "@/lib/sceneMode";
+import { takeResumeChapter, useLiteScene } from "@/lib/sceneMode";
 import { loadLateSceneImages } from "@/lib/sceneReady";
 import { NAV_SURFACE_EVENT } from "../Nav";
 import { ChapterText } from "./ChapterText";
@@ -145,8 +145,35 @@ function StaticVisual({ chapter }: { chapter: Chapter }) {
         </div>
       );
     default: // hero: the first screen's picture (LCP on phones), loaded at once
-      return <ChairImage eager className="mx-auto h-[clamp(12rem,38svh,22rem)] w-auto md:h-auto md:max-h-[70svh]" />;
+      return <HeroVisual />;
   }
+}
+
+/**
+ * Phones: the looping chair video (edges faded into the backdrop behind it); its poster is the
+ * first frame, so the screen looks right before it plays (and stays so where autoplay is
+ * blocked, e.g. power saving). Larger screens and reduced motion: the still chair.
+ */
+function HeroVisual() {
+  const lite = useLiteScene();
+  const still = !lite || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) return <ChairImage eager className="mx-auto h-[clamp(12rem,38svh,22rem)] w-auto md:h-auto md:max-h-[70svh]" />;
+  const v = scene.heroLoop;
+  return (
+    <video
+      src={v.src}
+      poster={v.poster}
+      width={v.width}
+      height={v.height}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-label={scene.heroObject.alt}
+      className="mx-auto h-[clamp(14rem,44svh,26rem)] w-auto [mask-image:radial-gradient(closest-side,#000_62%,transparent)]"
+    />
+  );
 }
 
 function ChairImage({ className, eager = false }: { className: string; eager?: boolean }) {

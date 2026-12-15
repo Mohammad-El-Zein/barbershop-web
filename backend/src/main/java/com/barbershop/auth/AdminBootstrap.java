@@ -24,8 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
  *   <li>the shop (tenant APP_ADMIN_TENANT) is created when it does not exist and APP_TENANT_NAME
  *       is set — production runs without the demo seed; profile, services, barbers and hours are
  *       then maintained in the admin area;</li>
- *   <li>the first admin is created from APP_ADMIN_EMAIL / APP_ADMIN_PASSWORD if it does not exist
- *       yet — credentials never live in the repository.</li>
+ *   <li>the admins are created from APP_ADMIN_EMAIL (one address or several, comma-separated) /
+ *       APP_ADMIN_PASSWORD if they do not exist yet — credentials never live in the repository.</li>
  * </ol>
  * Existing shops and accounts are never modified (an admin's password is not overwritten).
  */
@@ -67,18 +67,24 @@ public class AdminBootstrap implements ApplicationRunner {
             return;
         }
         tenants.findBySlug(config.tenant()).ifPresentOrElse(tenant -> {
-            if (users.findByTenantAndEmail(tenant.getId(), email.trim()).isPresent()) {
-                log.info("Bootstrap admin {} already exists (password unchanged)", masked(email));
-                return;
+            for (String one : email.split(",")) {
+                if (!one.isBlank()) createAdminIfMissing(tenant, one.trim(), password);
             }
-            Instant now = Instant.now(clock);
-            AppUser admin = new AppUser(tenant.getId(), Role.ADMIN, email.trim(), passwordEncoder.encode(password),
-                    "Admin", null, Lang.parse(tenant.getDefaultLocale()) != null
-                            ? Lang.parse(tenant.getDefaultLocale()) : Lang.DEFAULT, now);
-            admin.verifyEmail(now);
-            users.save(admin);
-            log.info("Created bootstrap admin {} for tenant {}", masked(email), tenant.getSlug());
         }, () -> log.warn("Bootstrap admin not created: tenant '{}' does not exist", config.tenant()));
+    }
+
+    private void createAdminIfMissing(Tenant tenant, String email, String password) {
+        if (users.findByTenantAndEmail(tenant.getId(), email).isPresent()) {
+            log.info("Bootstrap admin {} already exists (password unchanged)", masked(email));
+            return;
+        }
+        Instant now = Instant.now(clock);
+        AppUser admin = new AppUser(tenant.getId(), Role.ADMIN, email, passwordEncoder.encode(password),
+                "Admin", null, Lang.parse(tenant.getDefaultLocale()) != null
+                        ? Lang.parse(tenant.getDefaultLocale()) : Lang.DEFAULT, now);
+        admin.verifyEmail(now);
+        users.save(admin);
+        log.info("Created bootstrap admin {} for tenant {}", masked(email), tenant.getSlug());
     }
 
     private void createTenantIfMissing() {

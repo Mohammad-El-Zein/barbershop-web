@@ -4,5 +4,5 @@
  */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080").replace(/\/$/, "");
 
-/** The tenant slug of this website (the demo shop by default). */
-export const TENANT = process.env.NEXT_PUBLIC_TENANT ?? "the-barber-news";
+/** The tenant slug of this website (Barber Rooms by default: backend profile `barber-rooms`). */
+export const TENANT = process.env.NEXT_PUBLIC_TENANT ?? "barber-rooms";

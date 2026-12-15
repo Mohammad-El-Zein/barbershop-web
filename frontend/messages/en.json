@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "THE BARBER NEWS – Barbershop Downtown | Book online",
-    "description": "Premium barbershop for precision haircuts, beard sculpting and styling. Choose your barber and book your appointment online in under a minute.",
+    "title": "Barber Rooms – Barber & Hairdresser Dortmund | Book online",
+    "description": "Barber and hairdresser in Dortmund city centre, Hohe Straße 43: haircuts, hot-towel shaves, packages and grooming treatments. Choose your barber and book your appointment online.",
     "ogLocale": "en_US",
-    "ogEyebrow": "BARBERSHOP · DOWNTOWN",
-    "ogTagline": "Precision cuts. Booked online in under a minute.",
-    "ogFooter": "Haircut · Beard sculpting · Grooming"
+    "ogEyebrow": "BARBER · DORTMUND CITY",
+    "ogTagline": "Master craft for gentlemen. Book your appointment online.",
+    "ogFooter": "Cut & Finish · Shave & Finish · Packages"
   },
   "nav": {
     "label": "Main",
     "home": "Home",
     "services": "Services",
-    "downtown": "Downtown",
+    "downtown": "Location",
     "about": "About",
     "skip": "Skip to content",
     "menuOpen": "Open menu",
@@ -44,65 +44,65 @@
   "chapters": {
     "hero": {
       "label": "Home",
-      "eyebrow": "Barbershop · Est. 2024",
-      "headline": ["Precision.", "Style.", "Confidence."],
-      "body": "Classic craft meets modern style. Sharp cuts, clean fades and a chair that is always worth the wait."
+      "eyebrow": "Barber · Dortmund City",
+      "headline": ["Master craft", "for gentlemen."],
+      "body": "Haircuts, beards and hot-towel shaves in the heart of Dortmund, Hohe Straße 43."
     },
     "signature": {
-      "label": "Experience",
-      "eyebrow": "Signature Experience",
-      "headline": ["Every detail", "is deliberate."],
-      "body": "Hot towels, straight razors and premium products, chosen by barbers who obsess over the finish."
+      "label": "The Shave",
+      "eyebrow": "The classic wet shave",
+      "headline": ["Shaved like", "the old days."],
+      "body": "Badger-hair brush, straight razor and hot towels, finished with beard oil and aftershave. That is Shave & Finish."
     },
     "services": {
       "label": "Services",
-      "eyebrow": "Services",
-      "headline": ["Crafted", "for you."],
-      "body": "From a sharp everyday cut to the full grooming ritual."
+      "eyebrow": "Services & prices",
+      "headline": ["Cut. Shave.", "Finish."],
+      "body": "From Cut & Finish to the El Chapo package: every service with its price, bookable online."
     },
     "craft": {
-      "label": "The Craft",
+      "label": "About",
       "eyebrow": "About us",
-      "headline": ["The", "Craft."],
-      "body": "Trained hands, honest advice and techniques passed down through generations of barbers."
+      "headline": ["More than", "a barbershop."],
+      "body": "An experienced team led by owner Ahmed, a family atmosphere and real barber craft, for men and boys."
     },
     "premium": {
-      "label": "Premium",
-      "eyebrow": "Premium Grooming Experience",
-      "headline": ["More than", "a haircut."],
-      "body": "Consultation, wash, cut, beard, hot towel and styling. Sit back, we take care of the rest."
+      "label": "Bar",
+      "eyebrow": "Gentlemen's Bar",
+      "headline": ["Sit back", "and relax."],
+      "body": "A cappuccino or a cold drink at the bar, plus facials, peel-off masks and face massages. Time for yourself."
     },
     "cta": {
       "label": "Book",
       "eyebrow": "Your chair is waiting",
-      "headline": ["Your next look", "starts here."],
-      "body": "Pick a service, choose your barber and book a time that suits you in under a minute."
+      "headline": ["Book now,", "right here."],
+      "body": "Pick a service, choose your barber and grab your time. In under a minute, no app needed."
     }
   },
   "services": {
     "haircut": {
-      "title": "Haircut",
-      "text": "Consultation, precision cut and finish. Fades, scissor cuts, classics.",
-      "price": "from €35"
+      "title": "Cut & Finish",
+      "text": "The classic haircut: wash, cut, blow-dry, style.",
+      "price": "€34"
     },
     "beard": {
-      "title": "Beard Sculpting",
-      "text": "Shape, line-up and hot towel treatment with straight-razor finish.",
-      "price": "from €25"
+      "title": "Shave & Finish",
+      "text": "The classic beard shave: trim, shave, hot towel, beard oil, aftershave.",
+      "price": "€29"
     },
     "styling": {
-      "title": "Premium Styling",
-      "text": "Cut, beard, wash and styling. The complete grooming ritual.",
-      "price": "from €60"
+      "title": "Joe Pesci",
+      "text": "The most wanted package: Cut & Finish plus Shave & Finish.",
+      "price": "€51"
     }
   },
   "footer": {
-    "description": "Premium barbershop for precision haircuts, beard sculpting and styling. Book your appointment online.",
+    "description": "Barber and hairdresser in Dortmund city centre. Haircuts, beards, shaves and grooming. Book your appointment online.",
     "social": "Social media",
     "explore": "Explore",
     "services": "Services",
-    "visit": "Visit us · Downtown",
-    "hours": ["Mon–Fri 09:00–20:00", "Sat 09:00–18:00", "Sun closed"],
+    "visit": "Visit us · Dortmund City",
+    "hours": ["Mon–Fri 09:00–19:00", "Sat 09:00–18:00", "Sun closed"],
     "newsletter": {
       "title": "Stay sharp",
       "text": "Offers and new barbers, at most once a month.",

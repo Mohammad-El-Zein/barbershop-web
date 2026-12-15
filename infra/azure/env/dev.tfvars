@@ -21,7 +21,7 @@ frontend_image = "acrbarbershopdevxxxx.azurecr.io/barbershop-frontend:sha-000000
 
 backend_cpu           = 0.5
 backend_memory        = "1Gi"
-frontend_min_replicas = 0 # scale to zero when idle (slow first request)
+frontend_min_replicas = 1 # always one instance awake: the site opens at once (0 = scale to zero, slow first request)
 frontend_max_replicas = 2
 
 postgres_sku                   = "B_Standard_B1ms"

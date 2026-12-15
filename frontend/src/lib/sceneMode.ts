@@ -5,16 +5,16 @@ import { SCENE_AUTO_FALLBACK } from "@/config/site.config";
 
 /**
  * Which landing scene a device gets:
- * - "pinned": the scroll-scrubbed GSAP scene — on desktops the full variant (pin, scrub
- *   smoothing, Lenis), on phones and touch devices the light one ({@link LITE_SCENE_QUERY});
- * - "static": stacked sections with light reveal effects and native scrolling — for
+ * - "pinned": the scroll-scrubbed GSAP scene (pin, scrub smoothing, Lenis) — desktops;
+ * - "static": stacked sections with light reveal effects and native scrolling — for phones and
+ *   touch devices ({@link LITE_SCENE_QUERY}; the hero shows a short looping video there), for
  *   prefers-reduced-motion; and, only when switched on (site.config SCENE_AUTO_FALLBACK, off by
  *   default, or ?fallback=on), for very weak devices and as the automatic fallback
  *   ({@link downgradeScene}): a frame rate that collapses at the start (preloader / first
  *   seconds) or a scene that keeps stuttering while it is scrolled (lib/sceneWatchdog).
  *
- * The server renders "pinned" (what almost every visitor gets). ?scene=static|pinned forces a
- * mode (testing and support); a forced mode is never downgraded.
+ * The server renders "pinned". ?scene=static|pinned forces a mode (testing and support; on a
+ * phone ?scene=pinned still gives the light pinned variant); a forced mode is never downgraded.
  */
 export type SceneMode = "pinned" | "static";
 
@@ -66,6 +66,7 @@ export function currentSceneMode(): SceneMode {
   const forced = forcedScene();
   if (forced) return forced;
   if (downgraded || window.matchMedia(STATIC_SCENE_QUERY).matches) return "static";
+  if (isLiteScene()) return "static";
   if (autoFallback("weakDevice") && weakDevice()) return "static";
   return "pinned";
 }
@@ -107,10 +108,13 @@ export function takeResumeChapter() {
 
 function subscribe(cb: () => void) {
   const mql = window.matchMedia(STATIC_SCENE_QUERY);
+  const lite = window.matchMedia(LITE_SCENE_QUERY);
   mql.addEventListener("change", cb);
+  lite.addEventListener("change", cb);
   listeners.add(cb);
   return () => {
     mql.removeEventListener("change", cb);
+    lite.removeEventListener("change", cb);
     listeners.delete(cb);
   };
 }

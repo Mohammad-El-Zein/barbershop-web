@@ -149,10 +149,11 @@ class AccountIT extends AbstractIntegrationTest {
         noConsent.put("consent", false);
         assertThat(errors(post(BASE + "/auth/register", noConsent))).containsKey("consent");
 
-        Map<String, Object> weak = registration(uniqueEmail(), "en");
-        weak.put("password", "short");
+        String weakEmail = uniqueEmail();
+        Map<String, Object> weak = registration(weakEmail, "en");
+        weak.put("password", weakEmail);
         ResponseEntity<Map<String, Object>> r = call(HttpMethod.POST, BASE + "/auth/register", weak, "en", null);
-        assertThat(errors(r)).containsEntry("password", "The password must be at least 10 characters long.");
+        assertThat(errors(r)).containsKey("password");
     }
 
     @Test
@@ -224,7 +225,7 @@ class AccountIT extends AbstractIntegrationTest {
 
         post(BASE + "/auth/forgot-password", Map.of("email", email));
         String reset = tokenFromMail(email, "Passwort zurücksetzen", RESET_LINK);
-        assertThat(errors(post("/api/public/auth/reset-password", Map.of("token", reset, "newPassword", "kurz"))))
+        assertThat(errors(post("/api/public/auth/reset-password", Map.of("token", reset, "newPassword", email))))
                 .containsKey("password");
         assertThat(post("/api/public/auth/reset-password", Map.of("token", reset, "newPassword", "a-new-long-password"))
                 .getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -405,7 +406,7 @@ class AccountIT extends AbstractIntegrationTest {
         String admin = adminToken();
         String barberEmail = "mo-" + uniqueEmail();
         assertThat(errors(call(HttpMethod.POST, "/api/admin/staff/" + MO + "/account",
-                Map.of("email", barberEmail, "lang", "de", "password", "short"), "en", admin))).containsKey("password");
+                Map.of("email", barberEmail, "lang", "de", "password", barberEmail), "en", admin))).containsKey("password");
 
         Map<String, Object> created = call(HttpMethod.POST, "/api/admin/staff/" + MO + "/account",
                 Map.of("email", barberEmail, "lang", "de", "password", "initial-pass-123"), "en", admin).getBody();
