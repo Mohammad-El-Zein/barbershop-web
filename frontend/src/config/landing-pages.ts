@@ -7,6 +7,8 @@
  *
  * Copy here is PLACEHOLDER marketing text — adapt per client/campaign.
  */
+import { FEATURED_SERVICES } from "./featured-services";
+
 export type LandingCopy = {
   eyebrow: string;
   headline: string;
@@ -34,8 +36,8 @@ export type LandingPage = {
   copy: Record<"de" | "en", LandingCopy>;
 };
 
-const HAIRCUT = "b2c0f7e1-0000-4000-8000-000000000101"; // Cut & Finish (backend db/barber-rooms)
-const BEARD = "b2c0f7e1-0000-4000-8000-000000000102"; // Shave & Finish
+const HAIRCUT = FEATURED_SERVICES.haircut; // Cut & Finish
+const BEARD = FEATURED_SERVICES.beard; // Shave & Finish
 
 export const landingPages: LandingPage[] = [
   {

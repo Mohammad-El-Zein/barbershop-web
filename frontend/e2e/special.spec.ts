@@ -132,7 +132,8 @@ test("service card Book button (desktop and phone) opens the booking with that s
   // jump to the services chapter the way the nav does
   await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href$="#services"]')?.click());
   // the card in the scene: the pinned one (desktop) or the static section (phones)
-  const beardCard = page.locator("#scene article").filter({ hasText: t.beard });
+  // the card shows the site's own title (messages); the dialog the backend's service name
+  const beardCard = page.locator("#scene article").filter({ has: page.getByRole("heading", { name: "Shave & Finish", exact: true }) });
   const book = beardCard.getByRole("button", { name: lang === "de" ? "Buchen" : "Book", exact: true });
   await expect(book).toBeVisible();
   await expect(book).toBeInViewport();

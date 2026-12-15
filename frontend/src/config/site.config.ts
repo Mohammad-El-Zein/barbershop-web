@@ -10,6 +10,7 @@
  *
  * Anything marked PLACEHOLDER must be replaced before going live.
  */
+import { FEATURED_SERVICES } from "./featured-services";
 import turntableManifest from "../../public/scene/chair-turntable/manifest.json";
 
 // ─────────────────────────────────────────────────────────────── types ──
@@ -372,19 +373,19 @@ export const siteConfig = {
   services: [
     {
       messageKey: "services.haircut",
-      serviceId: "b2c0f7e1-0000-4000-8000-000000000101", // Cut & Finish (backend db/barber-rooms)
+      serviceId: FEATURED_SERVICES.haircut, // Cut & Finish
       image: { src: "/scene/service-haircut.webp", alt: "", width: 1280, height: 800 },
       cta: { labelKey: "cta.bookShort", action: "book", variant: "ghost" },
     },
     {
       messageKey: "services.beard",
-      serviceId: "b2c0f7e1-0000-4000-8000-000000000102", // Shave & Finish
+      serviceId: FEATURED_SERVICES.beard, // Shave & Finish
       image: { src: "/scene/service-beard.webp", alt: "", width: 1280, height: 800 },
       cta: { labelKey: "cta.bookShort", action: "book", variant: "ghost" },
     },
     {
       messageKey: "services.styling",
-      serviceId: "b2c0f7e1-0000-4000-8000-000000000106", // Joe Pesci package
+      serviceId: FEATURED_SERVICES.package, // Joe Pesci package
       image: { src: "/scene/service-styling.webp", alt: "", width: 1280, height: 800 },
       cta: { labelKey: "cta.bookShort", action: "book", variant: "ghost" },
     },

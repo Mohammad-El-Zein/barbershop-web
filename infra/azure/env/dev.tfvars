@@ -5,8 +5,9 @@
 environment = "dev"
 location    = "germanywestcentral"
 
-tenant_slug     = "the-barber-news"
-tenant_name     = "The Barber News"
+tenant_slug     = "barber-rooms"
+tenant_name     = "" # the barber-rooms seed creates the shop (shop_profile)
+shop_profile    = "barber-rooms"
 tenant_timezone = "Europe/Berlin"
 
 # own domains (DNS at Cloudflare, "DNS only"; docs/DOMAIN.md). Empty = *.azurecontainerapps.io

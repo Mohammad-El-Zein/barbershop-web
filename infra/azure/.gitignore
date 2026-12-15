@@ -4,6 +4,7 @@
 crash.log
 *.tfplan
 backend.hcl
+backend.tf
 # local overrides with secrets
 *.auto.tfvars
 override.tf

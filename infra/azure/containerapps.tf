@@ -43,7 +43,7 @@ locals {
   )
 
   backend_env = {
-    SPRING_PROFILES_ACTIVE         = var.public_demo ? "prod,demo" : "prod"
+    SPRING_PROFILES_ACTIVE         = join(",", compact(["prod", var.public_demo ? "demo" : "", var.shop_profile]))
     DB_URL                         = "jdbc:postgresql://${azurerm_postgresql_flexible_server.this.fqdn}:5432/${azurerm_postgresql_flexible_server_database.app.name}?sslmode=require"
     DB_USERNAME                    = local.db_app_role # DML-only role, never the admin / owner
     APP_DB_MIGRATE                 = "false"           # the migrate job runs Flyway (dbjobs.tf)

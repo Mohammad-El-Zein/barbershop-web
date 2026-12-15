@@ -91,6 +91,12 @@ variable "public_demo" {
   default     = false
 }
 
+variable "shop_profile" {
+  description = "Extra Spring profile with the shop's seed (e.g. barber-rooms → db/barber-rooms); empty = none. Then set tenant_name to \"\": the seed creates the shop."
+  type        = string
+  default     = ""
+}
+
 variable "payment_demo_allow_in_prod" {
   description = "Let the backend (prod profile) start with the demo payment provider (PAYMENT_DEMO_ALLOW_IN_PROD): simulated payments only. For dev; never in the prod environment."
   type        = bool

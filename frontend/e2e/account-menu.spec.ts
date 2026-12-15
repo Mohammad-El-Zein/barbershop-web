@@ -57,7 +57,7 @@ async function loginOnLoginPage(page: Page, lang: "de" | "en", email: string, pa
 
 const menuButton = (page: Page, lang: "de" | "en") => page.getByRole("banner").getByRole("button", { name: L[lang].menu });
 
-test("account menu: keyboard and mouse, no staff-area link, logout; switching admin → customer → barber → admin", async ({ page }, info) => {
+test("account menu: keyboard and mouse, admin-area link for admins only, logout; switching admin → customer → barber → admin", async ({ page }, info) => {
   const { lang } = variant(info);
   const t = T[lang];
   const l = L[lang];
@@ -79,8 +79,11 @@ test("account menu: keyboard and mouse, no staff-area link, logout; switching ad
   await expect(menu).toBeVisible();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   const myAccount = menu.getByRole("menuitem", { name: l.myAccount });
+  const adminLink = menu.getByRole("menuitem", { name: l.adminArea });
   const logout = menu.getByRole("menuitem", { name: l.logout });
   await expect(myAccount).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(adminLink).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(logout).toBeFocused();
   await page.keyboard.press("ArrowDown");
@@ -97,13 +100,13 @@ test("account menu: keyboard and mouse, no staff-area link, logout; switching ad
   await page.keyboard.press("Tab"); // Tab closes
   await expect(menu).toBeHidden();
 
-  // mouse: name, email and role; exactly two items; nothing leads into the staff area
+  // mouse: name, email and role; three items, one of them leads into the admin area
   await button.click();
   const popup = page.locator("[data-account-menu]:visible");
   await expect(popup).toContainText(adminEmail);
   await expect(popup).toContainText(l.admin);
-  await expect(menu.getByRole("menuitem")).toHaveCount(2);
-  await expect(popup.locator('a[href*="/admin"]')).toHaveCount(0);
+  await expect(menu.getByRole("menuitem")).toHaveCount(3);
+  await expect(popup.locator('a[href$="/admin"]')).toHaveCount(1);
   const axe = await new AxeBuilder({ page }).include("[data-account-popup]").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
   await shot(page, info, "130-account-menu");
@@ -139,6 +142,7 @@ test("account menu: keyboard and mouse, no staff-area link, logout; switching ad
   await menuButton(page, lang).click();
   await expect(page.locator("[data-account-menu]:visible")).toContainText(customerEmail);
   await expect(page.locator("[data-account-menu]:visible")).toContainText(l.customer);
+  await expect(page.getByRole("menu").getByRole("menuitem")).toHaveCount(2); // no admin-area link
   await page.keyboard.press("Escape");
   // /admin turns a customer away (and offers to log out)
   await page.goto(`/${lang}/admin`);
