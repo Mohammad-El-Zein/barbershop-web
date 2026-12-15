@@ -303,7 +303,7 @@ variable "admin_email" {
 }
 
 variable "admin_password" {
-  description = "First admin's password (>= 12 chars). Set via TF_VAR_admin_password; remove it after the first start."
+  description = "First admins' password (any length). Set via TF_VAR_admin_password; remove it after the first start."
   type        = string
   default     = ""
   sensitive   = true

@@ -33,7 +33,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class AdminBootstrap implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(AdminBootstrap.class);
-    static final int MIN_PASSWORD_LENGTH = 12;
     private static final Pattern SLUG = Pattern.compile("[a-z0-9]+(-[a-z0-9]+)*");
 
     private final AppProperties.AdminBootstrap config;
@@ -59,11 +58,6 @@ public class AdminBootstrap implements ApplicationRunner {
         String password = config.password();
         if (email == null || email.isBlank() || password == null || password.isBlank()) {
             log.info("No bootstrap admin configured (APP_ADMIN_EMAIL / APP_ADMIN_PASSWORD not set)");
-            return;
-        }
-        if (password.length() < MIN_PASSWORD_LENGTH) {
-            log.error("APP_ADMIN_PASSWORD must have at least {} characters — bootstrap admin NOT created",
-                    MIN_PASSWORD_LENGTH);
             return;
         }
         tenants.findBySlug(config.tenant()).ifPresentOrElse(tenant -> {

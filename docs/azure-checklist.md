@@ -20,7 +20,7 @@ Wichtig vorab:
 | **Domain** | z. B. `www.mein-barber.de` und `api.mein-barber.de`. Nur für prod nötig. Dev läuft auf `*.azurecontainerapps.io`. | Bei einem Domain-Anbieter (z. B. IONOS, Strato, Cloudflare). Du brauchst Zugriff auf die DNS-Einträge. |
 | **E-Mail / SMTP** | Buchungsmails. Host, Benutzer, Passwort, Absender. | Bei einem Mail-Anbieter (z. B. Resend, Brevo, Mailjet). Oder Azure Communication Services: `email_mode = "acs"` (siehe `DEPLOYMENT.md` → Abschnitt 6). Für prod: SPF, DKIM und DMARC beim DNS-Anbieter eintragen. Für dev: am besten eine Test-SMTP wie Mailtrap. |
 | **Cloudflare Turnstile** | Bot-Schutz. Ein *Site Key* (öffentlich) und ein *Secret Key* (geheim). In prod Pflicht. | [dash.cloudflare.com](https://dash.cloudflare.com) → *Turnstile* → *Add site*. Kostenlos. |
-| **Admin-E-Mail + Admin-Passwort** | Erster Admin-Login. Passwort mindestens 12 Zeichen. | Selbst ausdenken. Nur als Umgebungsvariable setzen (`TF_VAR_admin_password`). |
+| **Admin-E-Mail + Admin-Passwort** | Erster Admin-Login. Passwort in beliebiger Länge. | Selbst ausdenken. Nur als Umgebungsvariable setzen (`TF_VAR_admin_password`). |
 | **Alarm-E-Mail** | Bekommt Warnungen (API down, Mail nicht zustellbar). | Ein Postfach, das du liest. |
 | **DB-Passwörter, JWT-Schlüssel, Link-Token-Schlüssel** | Datenbank-Logins und Login-Tokens. | **Musst du nicht anlegen.** Terraform erzeugt sie (`random_password`) und speichert sie in Key Vault. |
 | **Speicher für den Terraform-State** | Der State enthält Geheimnisse. Er gehört nie in Git. | Mit `az`-Befehlen (siehe Schritt 2 unten). Der Name des Storage-Accounts muss weltweit eindeutig sein. |
