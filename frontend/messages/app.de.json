@@ -8,6 +8,7 @@
     "accountMenu": "Konto-Menü von {name}",
     "myAccount": "Mein Konto",
     "adminArea": "Admin-Bereich",
+    "barberArea": "Barber-Bereich",
     "logout": "Abmelden",
     "loggingOut": "Wird abgemeldet …"
   },

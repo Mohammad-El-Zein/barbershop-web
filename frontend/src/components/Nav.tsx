@@ -8,10 +8,9 @@ import { scrollToTarget } from "@/lib/scroll";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 import { AccountMenu } from "./AccountMenu";
-import { ThemeToggle } from "./ThemeToggle";
 
 /**
- * Slim fixed top navigation with a mobile menu, theme toggle and language switcher.
+ * Slim fixed top navigation with a mobile menu and language switcher (dark only for now: no theme toggle).
  *
  * Readability over both backgrounds:
  * - over the cinematic scene (always dark): dark tokens (.scene-dark); in dark
@@ -111,7 +110,6 @@ export function Nav({ hasScene = true }: { hasScene?: boolean }) {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* phones: the language switcher lives in the mobile menu (bar width) */}
             <LanguageSwitcher className="hidden sm:flex" />
-            <ThemeToggle />
             <AccountMenu />
           </div>
           <button type="button" className="btn btn-outline-gold hidden md:inline-flex" onClick={() => openBooking("nav")}>

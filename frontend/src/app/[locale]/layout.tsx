@@ -41,10 +41,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: siteConfig.theme.dark.bg },
-    { media: "(prefers-color-scheme: light)", color: siteConfig.theme.light.bg },
-  ],
+  themeColor: siteConfig.theme.dark.bg, // dark only for now (ThemeProvider forcedTheme)
 };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

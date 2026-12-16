@@ -96,8 +96,9 @@ async function nativeControls(page: Page, theme: "dark" | "light", label: string
   expect(problems, `${label}: native controls in the ${theme} theme`).toEqual([]);
 }
 
-test("native selects and date/time inputs are readable in both themes", async ({ page }, info) => {
-  const { lang, theme } = variant(info);
+test("native selects and date/time inputs are readable (dark only: also with a light OS setting)", async ({ page }, info) => {
+  const { lang } = variant(info);
+  const theme = "dark"; // ThemeProvider forcedTheme; the *-light projects check the OS setting is ignored
   const t = T[lang];
   await page.goto(`/${lang}/admin`);
   await page.getByLabel(t.email, { exact: true }).fill(state().adminEmail);

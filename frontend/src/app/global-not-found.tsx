@@ -24,15 +24,12 @@ export const metadata: Metadata = {
   description: T.en.notFound.text,
 };
 
-// same as next-themes (ThemeProvider): stored choice, else the OS preference; default dark
-const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("light")}catch(e){}`;
-
 export default function GlobalNotFound() {
   return (
     <html lang="de" className={`${anton.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
+        {/* dark only for now, like ThemeProvider (forcedTheme): the CSS default */}
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <header className="mx-auto flex h-[var(--nav-h)] w-full max-w-5xl items-center px-4 sm:px-6">

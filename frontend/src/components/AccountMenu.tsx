@@ -156,10 +156,10 @@ export function AccountMenu() {
                 {t("myAccount")}
               </Link>
             </li>
-            {user.role === "ADMIN" && (
+            {staff && (
               <li role="none">
                 <Link href="/admin" role="menuitem" tabIndex={-1} onClick={() => close(false)} className={itemClass}>
-                  {t("adminArea")}
+                  {t(user.role === "ADMIN" ? "adminArea" : "barberArea")}
                 </Link>
               </li>
             )}

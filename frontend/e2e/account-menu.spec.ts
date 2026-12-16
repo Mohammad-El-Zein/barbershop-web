@@ -57,7 +57,7 @@ async function loginOnLoginPage(page: Page, lang: "de" | "en", email: string, pa
 
 const menuButton = (page: Page, lang: "de" | "en") => page.getByRole("banner").getByRole("button", { name: L[lang].menu });
 
-test("account menu: keyboard and mouse, admin-area link for admins only, logout; switching admin → customer → barber → admin", async ({ page }, info) => {
+test("account menu: keyboard and mouse, admin-area link for admins, barber-area link for barbers, logout; switching admin → customer → barber → admin", async ({ page }, info) => {
   const { lang } = variant(info);
   const t = T[lang];
   const l = L[lang];
@@ -159,6 +159,15 @@ test("account menu: keyboard and mouse, admin-area link for admins only, logout;
   await page.waitForURL(/\/admin$/);
   await expect(page.getByText(l.barberArea)).toBeVisible();
   await expect(page.getByText(customerEmail)).toHaveCount(0);
+  // the account menu leads a barber to the barber area (not the admin area)
+  await page.goto(`/${lang}/booking`);
+  await menuButton(page, lang).click();
+  const barberMenu = page.getByRole("menu");
+  await expect(barberMenu.getByRole("menuitem")).toHaveCount(3);
+  await expect(barberMenu.getByRole("menuitem", { name: l.adminArea })).toHaveCount(0);
+  await barberMenu.getByRole("menuitem", { name: l.barberArea }).click();
+  await page.waitForURL(/\/admin$/);
+  await expect(page.getByText(l.barberArea)).toBeVisible();
   // the visible logout in the staff area's header
   await page.getByRole("main").getByRole("button", { name: l.logout }).click();
   await page.waitForURL(/\/account\/login\?as=barber$/);
