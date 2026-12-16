@@ -174,13 +174,17 @@ test("landing: phones get the static scene with the looping hero video, desktops
     // no animated scene: stacked sections, native scrolling, the hero video plays (muted, inline)
     await expect(page.locator("canvas[data-turntable]")).toHaveCount(0);
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
-    const video = page.locator("#scene video");
+    const videos = page.locator("#scene video");
+    await expect(videos).toHaveCount(5); // the hero and every picture chapter (not the services cards)
+    const video = videos.first();
     await expect(video).toBeVisible();
-    expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop && v.playsInline)).toBe(true);
+    expect(await videos.evaluateAll((vs: HTMLVideoElement[]) => vs.every((v) => v.muted && v.loop && v.playsInline))).toBe(true);
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0);
     await expect(page.locator("section#services [data-card], section#services article").first()).toBeAttached();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator("footer")).toBeInViewport();
+    const last = videos.last();
+    await expect.poll(() => last.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0);
   } else {
     await expect(page.locator("canvas[data-turntable]")).toBeAttached(); // the animated scene, not the static one
     await expect(page.locator(".pin-spacer")).toHaveCount(1);

@@ -21,6 +21,9 @@ const { scene, chapters, services } = siteConfig;
  * Only the first screen's pictures load with the page; the rest carry data-src and load like in
  * the pinned scene (lib/sceneReady: phones on the first touch / scroll, desktops right after).
  *
+ * Phones and tablets (lib/sceneMode LITE_SCENE_QUERY): every picture chapter plays a short muted
+ * loop (site.config scene.heroLoop / chapterLoops) instead of its still; reduced motion: stills.
+ *
  * Phones: picture and text stacked closely (the hero picture first, then each chapter's text
  * above its picture), section heights from their content — no full-screen sections. From 768 px
  * (reduced motion / weak desktops) two columns, one screen per chapter.
@@ -79,6 +82,25 @@ export function StaticScene() {
 }
 
 function StaticVisual({ chapter }: { chapter: Chapter }) {
+  const lite = useLiteScene();
+  const loop = scene.chapterLoops[chapter.stage];
+  if (loop && lite && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return (
+      <video
+        src={loop.src}
+        poster={loop.poster}
+        width={720}
+        height={720}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="mx-auto aspect-square h-auto w-full max-w-[22rem] sm:max-w-md [mask-image:radial-gradient(closest-side,#000_75%,transparent)]"
+      />
+    );
+  }
   switch (chapter.stage) {
     case "services":
       return (
