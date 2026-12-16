@@ -48,6 +48,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -91,7 +92,9 @@ public class BookingService {
     private static final Logger log = LoggerFactory.getLogger(BookingService.class);
     private static final String EXCLUSION_VIOLATION = "23P01";
     /** How often an insert that lost a deadlock is tried in total. */
-    private static final int INSERT_ATTEMPTS = 3;
+    private static final int INSERT_ATTEMPTS = 5;
+    /** Upper bound of the random pause before a repeat, per attempt so far (ms). */
+    private static final int RETRY_JITTER_MS = 40;
     private static final Set<String> ADMIN_SORTABLE = Set.of("startTime", "createdAt", "customerName", "status");
     /** Walk-ins may be entered right after they happened. */
     private static final Duration MANUAL_BACKDATE = Duration.ofHours(12);
@@ -225,7 +228,8 @@ public class BookingService {
      * other in the exclusion constraint, and PostgreSQL ends such a cycle by aborting some of them with
      * "deadlock detected" (40P01) instead of the constraint violation. Nothing was written then, so the
      * insert is simply repeated: the winner has committed by now, and the repeat gets the overlap (or the
-     * slot, if the winner rolled back).
+     * slot, if the winner rolled back). Before each repeat a short random pause, growing with the
+     * attempts: the losers of one cycle would otherwise repeat at the same instant and deadlock again.
      */
     private Inserted insertWithDeadlockRetry(Supplier<Inserted> insert) {
         for (int attempt = 1; ; attempt++) {
@@ -234,7 +238,17 @@ public class BookingService {
             } catch (PessimisticLockingFailureException e) {
                 if (attempt == INSERT_ATTEMPTS) throw e;
                 log.info("Booking insert hit a lock conflict (attempt {}), repeating", attempt);
+                pauseBeforeRetry(attempt, e);
             }
+        }
+    }
+
+    private static void pauseBeforeRetry(int attempt, RuntimeException cause) {
+        try {
+            Thread.sleep(ThreadLocalRandom.current().nextLong(5, (long) RETRY_JITTER_MS * attempt + 6));
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            throw cause;
         }
     }
 
