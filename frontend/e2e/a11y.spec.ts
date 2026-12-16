@@ -183,7 +183,8 @@ test("landing: phones get the static scene with the looping hero video, desktops
     await expect(page.locator("section#services [data-card], section#services article").first()).toBeAttached();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator("footer")).toBeInViewport();
-    const last = videos.last();
+    const last = videos.last(); // autoplay starts only on screen
+    await last.scrollIntoViewIfNeeded();
     await expect.poll(() => last.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0);
   } else {
     await expect(page.locator("canvas[data-turntable]")).toBeAttached(); // the animated scene, not the static one
